@@ -32,7 +32,7 @@ a{color:inherit}
 .motif{display:block;width:100%;height:30px;background:var(--or)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"Qualité Construction International","alternateName":"QCI","url":"https://qciburkina.com/","logo":"https://qciburkina.com/img/logo.png","image":"https://qciburkina.com/img/complexe.jpg","email":"qcinter91@gmail.com","slogan":"La Qualité est notre priorité","telephone":["+22670183814","+22676148439","+22678174946"],"address":{"@type":"PostalAddress","streetAddress":"Pissy, Secteur 26","addressLocality":"Ouagadougou","addressCountry":"BF"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"Qualité Construction International","alternateName":["QCI","QCI Vitrerie BTP","QC Inter"],"sameAs":["https://www.facebook.com/qcinter.qcinter"],"url":"https://qciburkina.com/","logo":"https://qciburkina.com/img/logo.png","image":"https://qciburkina.com/img/complexe.jpg","email":"qcinter91@gmail.com","slogan":"La Qualité est notre priorité","telephone":["+22670183814","+22676148439","+22678174946"],"address":{"@type":"PostalAddress","streetAddress":"Pissy, Secteur 26","addressLocality":"Ouagadougou","addressCountry":"BF"}}</script>
 </head>
 <body>
 <svg class="motif" aria-hidden="true"><defs><pattern id="m" width="68" height="30" patternUnits="userSpaceOnUse"><path d="M4 8h26M4 15h26M4 22h26M40 6v18M48 6v18M56 6v18" stroke="#fff" stroke-width="3.5"/></pattern></defs><rect width="100%" height="30" fill="url(#m)"/></svg>
@@ -80,7 +80,9 @@ h1{font-size:clamp(33px,4.7vw,60px);line-height:1.04;font-weight:700;letter-spac
 <img class="s on" src="img/immeuble.jpg" style="object-position:50% 40%" alt="Immeuble à étages" data-en-alt="Multi-storey building">
 <img class="s" src="img/complexe.jpg" style="object-position:38% 50%" alt="Bâtiment à façade jaune et orange" data-en-alt="Building with a yellow and orange façade">
 <video class="s" src="img/villa-court.mp4" poster="img/villa-court.jpg" muted playsinline preload="none" aria-label="Villa à étage" data-en-label="Two-storey villa"></video>
-<img class="s" src="img/vitrage.jpg" alt="Portes et baies vitrées" data-en-alt="Glazed doors and windows">
+<img class="s" src="img/facade-alucobond.jpg" alt="Pose d’un revêtement de façade" data-en-alt="Façade cladding being installed">
+<img class="s" src="img/cloisons-vitrees.jpg" style="object-position:30% 50%" alt="Cloisons vitrées en aluminium" data-en-alt="Glazed aluminium partitions">
+<img class="s" src="img/batiment-briques.jpg" style="object-position:75% 50%" alt="Bâtiment en briques, fenêtres vitrées" data-en-alt="Brick building with glazed windows">
 <img class="s" src="img/equipe.jpg" style="object-position:62% 50%" alt="L’équipe QCI" data-en-alt="The QCI team">
 <p id="leg">Immeuble à étages</p>
 <div><button type="button" id="dprev"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 3 6 10l7 7"/></svg></button><button type="button" id="dplay"><svg viewBox="0 0 20 20" fill="currentColor"><path id="ico" d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg></button><button type="button" id="dnext"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 3 7 7-7 7"/></svg></button></div>
@@ -135,8 +137,11 @@ h1{font-size:clamp(33px,4.7vw,60px);line-height:1.04;font-weight:700;letter-spac
 
 <style>
 #realisations{background:var(--br);color:#fff}
-.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px;margin-top:40px}
-.gal figure{grid-column:span 3}.gal .full{grid-column:1/-1}.gal .t{grid-column:span 2}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px;margin-top:28px}
+.gal .full{grid-column:1/-1}.gal .t{grid-column:span 2}.gal [hidden]{display:none}
+#filtre{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+#filtre button{min-height:46px;padding:8px 18px;border:2px solid #ffe6c7;border-radius:6px;background:none;color:#fff;font:500 16px Lexend,Verdana,sans-serif;cursor:pointer}
+#filtre [aria-pressed=true]{background:var(--or);border-color:var(--or);color:#2a1500}
 .gal button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}.gal .full img{aspect-ratio:1040/468}
 .gal figcaption{margin-top:10px;font-weight:500}
@@ -148,28 +153,51 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 dialog div{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px}
 dialog img{width:100%;height:100%;object-fit:contain}
 dialog button{min-width:48px;min-height:48px;padding:0 16px;border:2px solid #fff;border-radius:6px;background:none;color:#fff;font:500 16px Lexend,Verdana,sans-serif;cursor:pointer}
-@media(max-width:700px){.gal .t{grid-column:1/-1}.vid{grid-template-columns:minmax(0,1fr)}}
+.fb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,40px);margin-top:44px}
+.fb>div>a:first-child,.fb iframe{display:flex;width:100%;aspect-ratio:16/9;border:0;border-radius:6px}
+.fb>div>a:first-child{align-items:center;justify-content:center;background:var(--or);text-decoration:none}
+.fb svg{width:84px}.fb a:hover svg{transform:scale(1.06)}
+.fb h3{font-size:21px;line-height:1.25;margin-top:14px}.fb p{margin-top:6px;color:#ffe6c7}.fb p a{display:inline-block;padding:8px 0;color:#fff}
+@media(max-width:700px){.gal{gap:20px 12px}.gal .t{grid-column:span 3}.gal figcaption{font-size:14px;line-height:1.35}#filtre button{padding:8px 13px;font-size:15px}.fb{grid-template-columns:minmax(0,1fr)}.vid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="realisations"><div class="in">
 <h2 data-en="Our work">Nos réalisations</h2>
+<div id="filtre" role="group" aria-label="Filtrer les photos"><button type="button" data-f="" aria-pressed="true" data-en="All">Tout</button><button type="button" data-f="v" aria-pressed="false" data-en="Glass and aluminium">Vitrage et aluminium</button><button type="button" data-f="f" aria-pressed="false" data-en="Façades">Façades</button><button type="button" data-f="c" aria-pressed="false" data-en="Building">Construction</button></div>
 <div class="gal">
-<figure class="full"><button type="button"><img src="img/complexe.jpg" alt="Bâtiment à façade jaune, orange et grise" data-en-alt="Building with a yellow, orange and grey façade" loading="lazy"></button><figcaption data-en="Building with a yellow, orange and grey façade">Bâtiment à façade jaune, orange et grise</figcaption></figure>
-<figure class="t"><button type="button"><img src="img/immeuble.jpg" alt="Immeuble à étages" data-en-alt="Multi-storey building" loading="lazy"></button><figcaption data-en="Multi-storey building">Immeuble à étages</figcaption></figure>
-<figure class="t"><button type="button"><img src="img/batiment-vert.jpg" alt="Bâtiment à façade verte et jaune" data-en-alt="Building with a green and yellow façade" loading="lazy"></button><figcaption data-en="Building with a green and yellow façade">Bâtiment à façade verte et jaune</figcaption></figure>
-<figure class="t"><button type="button"><img src="img/vitrage.jpg" alt="Portes et baies vitrées" data-en-alt="Glazed doors and windows" loading="lazy"></button><figcaption data-en="Glazed doors and windows">Portes et baies vitrées</figcaption></figure>
+<figure class="full" data-c="f"><button type="button"><img src="img/complexe.jpg" alt="Bâtiment à façade jaune, orange et grise" data-en-alt="Building with a yellow, orange and grey façade" loading="lazy"></button><figcaption data-en="Building with a yellow, orange and grey façade">Bâtiment à façade jaune, orange et grise</figcaption></figure>
+<figure class="t" data-c="v"><button type="button"><img src="img/agence-vitree.jpg" alt="Agence avec entrée vitrée" data-en-alt="Branch office with a glazed entrance" loading="lazy"></button><figcaption data-en="Branch office with a glazed entrance">Agence avec entrée vitrée</figcaption></figure>
+<figure class="t" data-c="v"><button type="button"><img src="img/cloisons-vitrees.jpg" alt="Cloisons vitrées en aluminium" data-en-alt="Glazed aluminium partitions" loading="lazy"></button><figcaption data-en="Glazed aluminium partitions">Cloisons vitrées en aluminium</figcaption></figure>
+<figure class="t" data-c="f"><button type="button"><img src="img/facade-alucobond.jpg" alt="Pose d’un revêtement de façade" data-en-alt="Façade cladding being installed" loading="lazy"></button><figcaption data-en="Façade cladding being installed">Pose d’un revêtement de façade</figcaption></figure>
+<figure class="t" data-c="v"><button type="button"><img src="img/batiment-briques.jpg" alt="Bâtiment en briques, fenêtres vitrées" data-en-alt="Brick building with glazed windows" loading="lazy"></button><figcaption data-en="Brick building with glazed windows">Bâtiment en briques, fenêtres vitrées</figcaption></figure>
+<figure class="t" data-c="f"><button type="button"><img src="img/immeuble.jpg" alt="Immeuble à étages" data-en-alt="Multi-storey building" loading="lazy"></button><figcaption data-en="Multi-storey building">Immeuble à étages</figcaption></figure>
+<figure class="t" data-c="f"><button type="button"><img src="img/batiment-vert.jpg" alt="Bâtiment à façade verte et jaune" data-en-alt="Building with a green and yellow façade" loading="lazy"></button><figcaption data-en="Building with a green and yellow façade">Bâtiment à façade verte et jaune</figcaption></figure>
+<figure class="t" data-c="v"><button type="button"><img src="img/vitrage.jpg" alt="Portes et baies vitrées" data-en-alt="Glazed doors and windows" loading="lazy"></button><figcaption data-en="Glazed doors and windows">Portes et baies vitrées</figcaption></figure>
+<figure class="t" data-c="v"><button type="button"><img src="img/cloisons-ossature.jpg" alt="Montage de cloisons en aluminium" data-en-alt="Aluminium partition frames going up" loading="lazy"></button><figcaption data-en="Aluminium partition frames going up">Montage de cloisons en aluminium</figcaption></figure>
+<figure class="t" data-c="v"><button type="button"><img src="img/cloisons-pose.jpg" alt="Cloisons en cours de pose" data-en-alt="Partitions being fitted" loading="lazy"></button><figcaption data-en="Partitions being fitted">Cloisons en cours de pose</figcaption></figure>
+<figure class="t" data-c="c"><button type="button"><img src="img/batiment-rose.jpg" alt="Bâtiment à colonnes, façade rose et grise" data-en-alt="Building with columns, pink and grey façade" loading="lazy"></button><figcaption data-en="Building with columns, pink and grey façade">Bâtiment à colonnes, façade rose et grise</figcaption></figure>
+<figure class="t" data-c="c"><button type="button"><img src="img/villa-gros-oeuvre.jpg" alt="Villa à étage, gros œuvre" data-en-alt="Two-storey villa, structural work" loading="lazy"></button><figcaption data-en="Two-storey villa, structural work">Villa à étage, gros œuvre</figcaption></figure>
+<figure class="t" data-c="c"><button type="button"><img src="img/chantier-coffrage.jpg" alt="Coffrage d’une dalle" data-en-alt="Formwork for a concrete slab" loading="lazy"></button><figcaption data-en="Formwork for a concrete slab">Coffrage d’une dalle</figcaption></figure>
+<figure class="t" data-c="c"><button type="button"><img src="img/villa-arcs-1.jpg" alt="Villa à arcades : la structure" data-en-alt="Villa with arches: the structure" loading="lazy"></button><figcaption data-en="Villa with arches: the structure">Villa à arcades : la structure</figcaption></figure>
+<figure class="t" data-c="c"><button type="button"><img src="img/villa-arcs-2.jpg" alt="Villa à arcades : l’échafaudage" data-en-alt="Villa with arches: the scaffolding" loading="lazy"></button><figcaption data-en="Villa with arches: the scaffolding">Villa à arcades : l’échafaudage</figcaption></figure>
+<figure class="t" data-c="c"><button type="button"><img src="img/villa-arcs-3.jpg" alt="Villa à arcades : les détails de façade" data-en-alt="Villa with arches: façade details" loading="lazy"></button><figcaption data-en="Villa with arches: façade details">Villa à arcades : les détails de façade</figcaption></figure>
 </div>
 <div class="vid"><video controls playsinline muted preload="none" poster="img/villa.jpg" src="img/villa.mp4" aria-label="Vidéo : villa à étage"></video>
 <div><h3 data-en="A two-storey villa, on video">Une villa à étage, en vidéo</h3><p data-en="Walk along the front of the house, filmed on site: windows, balcony and railing.">Le tour de la façade, filmé sur le chantier : fenêtres, balcon et garde-corps.</p></div></div>
+<div class="fb">
+<div><a id="fbv" href="https://www.facebook.com/qcinter.qcinter/videos/212385503595395/" target="_blank" rel="noopener" aria-label="Lire la vidéo : salle polyvalente de Tenkodogo"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#2a1500"/><path d="M34 26v32l26-16z" fill="#fff"/></svg></a><h3 data-en="Tenkodogo multipurpose hall">Salle polyvalente de Tenkodogo</h3><p data-en="Aluminium and glazing work, 30 seconds.">Travaux d’aluminium et de vitrerie, 30 secondes.</p><p><a href="https://www.facebook.com/qcinter.qcinter/videos/212385503595395/" target="_blank" rel="noopener" data-en="Watch on Facebook">Voir sur Facebook</a></p></div>
+<div><a href="https://www.facebook.com/reel/2286517801739989" target="_blank" rel="noopener" aria-label="Voir la vidéo sur Facebook : vitrage bleu sur un chantier"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#2a1500"/><path d="M34 26v32l26-16z" fill="#fff"/></svg></a><h3 data-en="Blue glazing on site">Vitrage bleu sur un chantier</h3><p data-en="Tall windows fitted on a new building, 17 seconds.">De hautes fenêtres posées sur un bâtiment neuf, 17 secondes.</p><p><a href="https://www.facebook.com/reel/2286517801739989" target="_blank" rel="noopener" data-en="Watch on Facebook">Voir sur Facebook</a></p></div>
+</div>
 </div></section>
 
 <style>
 #equipe{background:var(--or);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
-#equipe img{width:100%;height:100%;max-height:560px;object-fit:cover}
+#equipe>img{width:100%;height:auto}
+#equipe .at{width:100%;height:auto;margin-top:26px;border-radius:6px}#equipe small{display:block;margin-top:8px;font-size:15px}
 #equipe div{padding:clamp(32px,5vw,72px) max(5vw,18px)}#equipe p{margin-top:16px;font-size:18px;max-width:34em;color:#2a1500}
 @media(max-width:700px){#equipe{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="equipe"><img src="img/equipe.jpg" width="720" height="475" alt="L’équipe QCI en tenue de travail orange" data-en-alt="The QCI team in orange workwear" loading="lazy">
-<div><h2 data-en="About QCI">À propos de QCI</h2><p data-en="QCI works in glazing, aluminium, façades and building. Our office is in Pissy, Ouagadougou. Tell us about your project and our team will reply directly.">QCI travaille le vitrage, l’aluminium, les façades et le bâtiment. Notre siège est à Pissy, à Ouagadougou. Parlez-nous de votre projet : notre équipe vous répond directement.</p></div></section>
+<div><h2 data-en="About QCI">À propos de QCI</h2><p data-en="QCI works in glazing, aluminium, façades and building. Our office is in Pissy, Ouagadougou. Tell us about your project and our team will reply directly.">QCI travaille le vitrage, l’aluminium, les façades et le bâtiment. Notre siège est à Pissy, à Ouagadougou. Parlez-nous de votre projet : notre équipe vous répond directement.</p><img class="at" src="img/atelier-qci.jpg" width="816" height="580" alt="Entrée de l’atelier QCI Vitrerie BTP" data-en-alt="Entrance of the QCI Vitrerie BTP workshop" loading="lazy"><small data-en="Look for the “QCI Vitrerie BTP” sign.">Repérez l’enseigne « QCI Vitrerie BTP ».</small></div></section>
 
 <style>
 #devis{background:var(--sand)}
@@ -212,7 +240,8 @@ footer{background:var(--br);color:#ffe6c7;padding:32px max(5vw,18px)}footer .in{
 <li><a href="tel:+22670183814">+226 70 18 38 14</a><a data-wa href="https://wa.me/22670183814">WhatsApp</a></li>
 <li><a href="tel:+22676148439">+226 76 14 84 39</a><a data-wa href="https://wa.me/22676148439">WhatsApp</a></li>
 <li><a href="tel:+22678174946">+226 78 17 49 46</a></li></ul>
-<h3 class="mail">E-mail</h3><a class="ad" href="mailto:qcinter91@gmail.com">qcinter91@gmail.com</a></div>
+<h3 class="mail">E-mail</h3><a class="ad" href="mailto:qcinter91@gmail.com">qcinter91@gmail.com</a>
+<h3 class="mail">Facebook</h3><a class="ad" href="https://www.facebook.com/qcinter.qcinter" target="_blank" rel="noopener">QC Inter</a></div>
 <div><h3 data-en="Head office">Siège</h3><p>Pissy, Secteur 26<br>Ouagadougou, Burkina Faso</p>
 <a class="btn tel" href="https://www.google.com/maps/search/?api=1&query=Pissy%20Secteur%2026%20Ouagadougou" target="_blank" rel="noopener" data-en="See the area on Google Maps">Voir le quartier sur Google Maps</a></div>
 </div></section>
@@ -302,9 +331,21 @@ for(const b of ['send','mail'])$(b).addEventListener('click',e=>{
   $(bad[0]).focus();
 });
 
-const pics=all('.gal button'); let at=0;
+const shots=all('.gal button'); let pics=shots,at=0;
+all('#filtre button').forEach(b=>b.onclick=()=>{
+  all('#filtre button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  all('.gal figure').forEach(g=>g.hidden=!!b.dataset.f&&g.dataset.c!==b.dataset.f);
+  pics=shots.filter(x=>!x.parentNode.hidden);
+});
+// Vidéo Facebook : le lecteur officiel ne se charge qu'au clic
+$('fbv').addEventListener('click',e=>{
+  if(window.top!==window.self)return;
+  e.preventDefault();
+  const f=document.createElement('iframe');f.title='Salle polyvalente de Tenkodogo';f.allowFullscreen=true;f.allow='autoplay; encrypted-media; picture-in-picture';
+  f.src='https://www.facebook.com/plugins/video.php?show_text=false&autoplay=true&href='+encodeURIComponent($('fbv').href);$('fbv').replaceWith(f);
+});
 function show(i){at=(i+pics.length)%pics.length;const m=pics[at].querySelector('img');$('big').src=m.src;$('big').alt=m.alt;$('cap').textContent=pics[at].parentNode.querySelector('figcaption').textContent}
-pics.forEach((b,i)=>b.onclick=()=>{show(i);$('box').showModal()});
+shots.forEach(b=>b.onclick=()=>{show(pics.indexOf(b));$('box').showModal()});
 $('x').onclick=()=>$('box').close();$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);
 $('box').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
 }
